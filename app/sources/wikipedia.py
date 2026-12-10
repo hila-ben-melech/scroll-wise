@@ -2,7 +2,7 @@ import httpx
 
 def fetch_random_article():
     response  = httpx.get("https://en.wikipedia.org/api/rest_v1/page/random/summary",
-                          headers={"User-Agent": "ScrollWise/0.1 (hilabm4@gmail.com)"},
+                          headers={"User-Agent": "ScrollWise/0.1 (https://github.com/YOUR-USERNAME/scroll-wise)"},
                           follow_redirects=True)
     data  = response.raise_for_status().json()
     title = data["title"]
