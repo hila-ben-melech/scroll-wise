@@ -1,14 +1,9 @@
 import httpx
 from datetime import date
+from app.sources.common import HEADERS, print_article
 
-HEADERS = {"User-Agent": "ScrollWise/0.1 (https://github.com/hila-ben-melech/scroll-wise)"}
+
 BASE_URL = "https://en.wikipedia.org/api/rest_v1"
-
-def print_article(title, summary, link):
-    print(title)
-    print("-" * len(title))
-    print(summary)
-    print(f"Link - {link}")
 
 
 def fetch_random_article():
