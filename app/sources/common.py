@@ -5,3 +5,4 @@ def print_article(title, summary, link):
     print("-" * len(title))
     print(summary)
     print(f"Link - {link}")
+    print()
