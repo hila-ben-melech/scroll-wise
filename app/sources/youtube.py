@@ -8,6 +8,17 @@ API_KEY = os.getenv("YOUTUBE_API_KEY")     # gets the value, or None if it's mis
 
 API_URL = "https://www.googleapis.com/youtube/v3"
 
+CHANNELS = [
+    "@kurzgesagt",
+    "@scishow",
+    "@minutephysics",
+    "@ScienceShorts",
+    "@thedigitalgenome",
+    "@algo.monster",
+    "@offbyonehq",
+    "@GeoGlobeTales",
+]
+
 
 def get_uploads_playlist(handle):
     response = httpx.get(
@@ -55,11 +66,16 @@ def get_latest_videos(playlist_id, max_results=5):
         )
     return videos
 
+def get_shorts(handle, max_results=3):
+    uploads_id = get_uploads_playlist(handle)
+    shorts_id = "UUSH" + uploads_id[2:]
+    return get_latest_videos(shorts_id, max_results)
+
 
 if __name__ == "__main__":
-    uploads_id = get_uploads_playlist("@kurzgesagt")
-    shorts_id = "UUSH" + uploads_id[2:]
-    for video in get_latest_videos(shorts_id):
-        print(video["title"])
-        print(video["url"])
-        print()
+    for channel in CHANNELS:
+        print(f"=== {channel} ===")
+        for video in get_shorts(channel):
+            print(video["title"])
+            print(video["url"])
+            print()
