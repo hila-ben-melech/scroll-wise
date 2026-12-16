@@ -1,6 +1,6 @@
 import httpx
 import feedparser
-from app.sources.common import HEADERS, print_article
+from app.sources.common import HEADERS, clean_title, print_article
 
 FEEDS = {
     "Computational Biology": "https://www.sciencedaily.com/rss/computers_math/computational_biology.xml",
@@ -14,7 +14,7 @@ def fetch_feed(url):
     feed = feedparser.parse(response.text)
 
     for entry in feed.entries[:3]:
-        print_article(entry.title, entry.summary, entry.link)
+        print_article(clean_title(entry.title), entry.summary, entry.link)
 
 
 if __name__ == "__main__":
