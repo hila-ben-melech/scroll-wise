@@ -69,6 +69,9 @@ def get_latest_videos(playlist_id, max_results=5):
 
 
 def get_shorts(handle, max_results=3):
+    if not API_KEY:
+        raise RuntimeError("YOUTUBE_API_KEY is missing. Add it to the .env file.")
+    
     uploads_id = get_uploads_playlist(handle)
     shorts_id = "UUSH" + uploads_id[2:]
     return get_latest_videos(shorts_id, max_results)
