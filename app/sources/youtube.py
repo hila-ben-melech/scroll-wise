@@ -2,6 +2,7 @@ import os
 
 import httpx
 from dotenv import load_dotenv
+from app.sources.common import clean_title
 
 load_dotenv()                              # reads .env into environment variables
 API_KEY = os.getenv("YOUTUBE_API_KEY")     # gets the value, or None if it's missing
@@ -60,11 +61,12 @@ def get_latest_videos(playlist_id, max_results=5):
         videos.append(
             {
                 "id": video_id,
-                "title": snippet["title"],
+                "title": clean_title(snippet["title"]),
                 "url": f"https://www.youtube.com/shorts/{video_id}",
             }
         )
     return videos
+
 
 def get_shorts(handle, max_results=3):
     uploads_id = get_uploads_playlist(handle)
